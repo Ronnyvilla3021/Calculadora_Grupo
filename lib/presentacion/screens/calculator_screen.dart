@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:calculadora_grupo/presentacion/widgets/calc_button.dart';
+
 
 class CalculatorScreen extends StatefulWidget {
   const CalculatorScreen({super.key});
@@ -15,7 +17,17 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
   bool startNewNumber = true;
 
   // ===== Integrante 3 (Alizon): dígitos =====
-  void _onDigit(String digit) {}
+  
+void _onDigit(String digit) {
+  setState(() {
+    if (startNewNumber || display == '0') {
+      display = digit;
+      startNewNumber = false;
+    } else {
+      display += digit;
+    }
+  });
+}
 
   // ===== Integrante 4 (Mateo): operaciones =====
   void _onOperator(String op) {}
@@ -27,11 +39,154 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
   void _onDecimal() {}
   void _onToggleSign() {}
 
-  @override
-  Widget build(BuildContext context) {
-    // TODO(Integrante 3 - Alizon): pantalla y teclado con CalcButton
-    return Scaffold(
-      body: Center(child: Text(display)),
-    );
-  }
+  
+@override
+Widget build(BuildContext context) {
+  return Scaffold(
+    body: SafeArea(
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(
+            maxWidth: 420,
+          ),
+          child: Padding(
+            padding: const EdgeInsets.all(12),
+            child: Column(
+              children: [
+                // Pantalla de la calculadora
+                Expanded(
+                  child: Container(
+                    width: double.infinity,
+                    alignment: Alignment.bottomRight,
+                    padding: const EdgeInsets.all(16),
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: Alignment.centerRight,
+                      child: Text(
+                        display,
+                        key: const Key('display'),
+                        style: const TextStyle(
+                          fontSize: 64,
+                          fontWeight: FontWeight.w300,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+
+                // Primera fila
+                Row(
+                  children: [
+                    CalcButton(
+                      text: 'C',
+                      onPressed: _onClear,
+                    ),
+                    CalcButton(
+                      text: '⌫',
+                      onPressed: _onDelete,
+                    ),
+                    CalcButton(
+                      text: '±',
+                      onPressed: _onToggleSign,
+                    ),
+                    CalcButton(
+                      text: '÷',
+                      onPressed: () => _onOperator('÷'),
+                    ),
+                  ],
+                ),
+
+                // Segunda fila
+                Row(
+                  children: [
+                    CalcButton(
+                      text: '7',
+                      onPressed: () => _onDigit('7'),
+                    ),
+                    CalcButton(
+                      text: '8',
+                      onPressed: () => _onDigit('8'),
+                    ),
+                    CalcButton(
+                      text: '9',
+                      onPressed: () => _onDigit('9'),
+                    ),
+                    CalcButton(
+                      text: '×',
+                      onPressed: () => _onOperator('×'),
+                    ),
+                  ],
+                ),
+
+                // Tercera fila
+                Row(
+                  children: [
+                    CalcButton(
+                      text: '4',
+                      onPressed: () => _onDigit('4'),
+                    ),
+                    CalcButton(
+                      text: '5',
+                      onPressed: () => _onDigit('5'),
+                    ),
+                    CalcButton(
+                      text: '6',
+                      onPressed: () => _onDigit('6'),
+                    ),
+                    CalcButton(
+                      text: '−',
+                      onPressed: () => _onOperator('−'),
+                    ),
+                  ],
+                ),
+
+                // Cuarta fila
+                Row(
+                  children: [
+                    CalcButton(
+                      text: '1',
+                      onPressed: () => _onDigit('1'),
+                    ),
+                    CalcButton(
+                      text: '2',
+                      onPressed: () => _onDigit('2'),
+                    ),
+                    CalcButton(
+                      text: '3',
+                      onPressed: () => _onDigit('3'),
+                    ),
+                    CalcButton(
+                      text: '+',
+                      onPressed: () => _onOperator('+'),
+                    ),
+                  ],
+                ),
+
+                // Quinta fila
+                Row(
+                  children: [
+                    CalcButton(
+                      text: '0',
+                      flex: 2,
+                      onPressed: () => _onDigit('0'),
+                    ),
+                    CalcButton(
+                      text: '.',
+                      onPressed: _onDecimal,
+                    ),
+                    CalcButton(
+                      text: '=',
+                      onPressed: _onEquals,
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
 }
