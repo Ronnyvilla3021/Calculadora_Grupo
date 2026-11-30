@@ -34,10 +34,48 @@ void _onDigit(String digit) {
   void _onEquals() {}
 
   // ===== Integrante 5 (Steven): limpiar, borrar, decimal, signo =====
-  void _onClear() {}
-  void _onDelete() {}
-  void _onDecimal() {}
-  void _onToggleSign() {}
+  void _onClear() {
+    setState(() {
+      display = '0';
+      firstNumber = null;
+      operator = null;
+      startNewNumber = true;
+    });
+  }
+
+  void _onDelete() {
+    if (startNewNumber) return;
+    setState(() {
+      display = display.substring(0, display.length - 1);
+      if (display.isEmpty || display == '-') {
+        display = '0';
+        startNewNumber = true;
+      }
+    });
+  }
+
+  void _onDecimal() {
+    if (!startNewNumber && display.contains('.')) return;
+    setState(() {
+      if (startNewNumber) {
+        display = '0.';
+        startNewNumber = false;
+      } else {
+        display += '.';
+      }
+    });
+  }
+
+  void _onToggleSign() {
+    if (display == '0' || display == 'Error') return;
+    setState(() {
+      if (display.startsWith('-')) {
+        display = display.substring(1);
+      } else {
+        display = '-$display';
+      }
+    });
+  }
 
   
 @override
