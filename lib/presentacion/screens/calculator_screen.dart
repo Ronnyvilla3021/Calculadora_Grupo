@@ -80,7 +80,13 @@ void _onDigit(String digit) {
   
 @override
 Widget build(BuildContext context) {
+  final colors = Theme.of(context).colorScheme;
+
   return Scaffold(
+    appBar: AppBar(
+      title: const Text('Calculadora'),
+      centerTitle: true,
+    ),
     body: SafeArea(
       child: Center(
         child: ConstrainedBox(
@@ -117,18 +123,26 @@ Widget build(BuildContext context) {
                   children: [
                     CalcButton(
                       text: 'C',
+                      backgroundColor: colors.secondary,
+                      textColor: colors.onSecondary,
                       onPressed: _onClear,
                     ),
                     CalcButton(
                       text: '⌫',
+                      backgroundColor: colors.secondary,
+                      textColor: colors.onSecondary,
                       onPressed: _onDelete,
                     ),
                     CalcButton(
                       text: '±',
+                      backgroundColor: colors.secondary,
+                      textColor: colors.onSecondary,
                       onPressed: _onToggleSign,
                     ),
                     CalcButton(
                       text: '÷',
+                      backgroundColor: colors.primary,
+                      textColor: colors.onPrimary,
                       onPressed: () => _onOperator('÷'),
                     ),
                   ],
@@ -151,6 +165,8 @@ Widget build(BuildContext context) {
                     ),
                     CalcButton(
                       text: '×',
+                      backgroundColor: colors.primary,
+                      textColor: colors.onPrimary,
                       onPressed: () => _onOperator('×'),
                     ),
                   ],
@@ -173,6 +189,8 @@ Widget build(BuildContext context) {
                     ),
                     CalcButton(
                       text: '−',
+                      backgroundColor: colors.primary,
+                      textColor: colors.onPrimary,
                       onPressed: () => _onOperator('−'),
                     ),
                   ],
@@ -195,6 +213,8 @@ Widget build(BuildContext context) {
                     ),
                     CalcButton(
                       text: '+',
+                      backgroundColor: colors.primary,
+                      textColor: colors.onPrimary,
                       onPressed: () => _onOperator('+'),
                     ),
                   ],
@@ -214,6 +234,8 @@ Widget build(BuildContext context) {
                     ),
                     CalcButton(
                       text: '=',
+                      backgroundColor: colors.primary,
+                      textColor: colors.onPrimary,
                       onPressed: _onEquals,
                     ),
                   ],
