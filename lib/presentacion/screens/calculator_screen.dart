@@ -29,9 +29,117 @@ void _onDigit(String digit) {
   });
 }
 
+
   // ===== Integrante 4 (Mateo): operaciones =====
-  void _onOperator(String op) {}
-  void _onEquals() {}
+
+  // Realizar las operaciones aritméticas.
+  double? _calculate(double a, double b, String op) {
+    double result;
+
+    switch (op) {
+      case '+':
+        result = a + b;
+        break;
+
+      case '−':
+        result = a - b;
+        break;
+
+      case '×':
+        result = a * b;
+        break;
+
+      case '÷':
+        if (b == 0) return null;
+        result = a / b;
+        break;
+
+      default:
+        return null;
+    }
+
+    return result.isFinite ? result : null;
+  }
+
+  // Formatear el resultado con máximo 8 decimales.
+  String _formatResult(double value) {
+    String result = value.toStringAsFixed(8);
+
+    if (result.contains('.') && !result.contains('e')) {
+      result = result.replaceFirst(RegExp(r'0+$'), '');
+      result = result.replaceFirst(RegExp(r'\.$'), '');
+    }
+
+    return result == '-0' ? '0' : result;
+  }
+
+  // Controlar errores y restablecer las variables.
+  void _showError() {
+    display = 'Error';
+    firstNumber = null;
+    operator = null;
+    startNewNumber = true;
+  }
+
+  // Gestionar los operadores y operaciones encadenadas.
+  void _onOperator(String op) {
+    final current = double.tryParse(display);
+
+    if (current == null) return;
+
+    setState(() {
+      if (firstNumber != null &&
+          operator != null &&
+          !startNewNumber) {
+        final result = _calculate(
+          firstNumber!,
+          current,
+          operator!,
+        );
+
+        if (result == null) {
+          _showError();
+          return;
+        }
+
+        display = _formatResult(result);
+        firstNumber = result;
+      } else {
+        firstNumber = current;
+      }
+
+      operator = op;
+      startNewNumber = true;
+    });
+  }
+
+  // Calcular y mostrar el resultado final.
+  void _onEquals() {
+    if (firstNumber == null || operator == null) return;
+
+    final current = double.tryParse(display);
+
+    if (current == null) return;
+
+    setState(() {
+      final result = _calculate(
+        firstNumber!,
+        current,
+        operator!,
+      );
+
+      if (result == null) {
+        _showError();
+        return;
+      }
+
+      display = _formatResult(result);
+      firstNumber = null;
+      operator = null;
+      startNewNumber = true;
+    });
+  }
+
 
   // ===== Integrante 5 (Steven): limpiar, borrar, decimal, signo =====
   void _onClear() {
